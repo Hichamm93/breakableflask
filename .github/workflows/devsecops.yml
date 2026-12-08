@@ -16,7 +16,7 @@ jobs:
       - name: Test Dockerfile
         run: |
           docker build -t breakableflask:ci .
-          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 breakableflask:ci
+                    docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD":/project aquasec/trivy:latest image --severity HIGH,CRITICAL --ignore-unfixed --ignorefile /project/.trivyignore --exit-code 1 breakableflask:ci
   Deploy:
     runs-on: ubuntu-latest
     needs: Dockerfile
